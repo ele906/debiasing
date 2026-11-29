@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw
 RUN = Path(__file__).resolve().parent
 OUT = RUN / "attenuation"
 ALPHAS = (-7, -5, -3, -2, -1, 0, 1, 2, 3, 5, 7)
-SEED = 30
+SEEDS = range(30, 40)
+GALLERY_SEEDS = (30, 35)
 TILE = 216
 VIEWS = ("plain_grids", "signed_change_heatmaps", "post_activation_heatmaps",
          "intervention_footprint_heatmaps")
@@ -67,10 +68,26 @@ def plot_curves(path, metrics):
 def render(feature, peak):
     folder = OUT / f"feature_{feature}"
     folder.mkdir(parents=True, exist_ok=True)
-    manifest = pd.read_csv(RUN / "full" / f"feature_{feature}" / "manifest.csv")
+    manifest = pd.concat([
+        pd.read_csv(RUN / mode / f"feature_{feature}" / "manifest.csv")
+        for mode in ("full", "extension")
+    ], ignore_index=True)
     subset = manifest[manifest.alpha.isin(ALPHAS)].sort_values(["group", "seed", "alpha"])
-    if len(subset) != 60 * len(ALPHAS) or subset.duplicated(["group", "seed", "alpha"]).any():
+    expected_groups = 12
+    coverage = subset.groupby(["group", "seed"]).alpha.agg(set)
+    if (len(coverage) != expected_groups * len(SEEDS)
+            or set(subset.seed) != set(SEEDS)
+            or any(values != set(ALPHAS) for values in coverage)
+            or subset.duplicated(["group", "seed", "alpha"]).any()):
         raise ValueError(f"Incomplete attenuation data for feature {feature}")
+    controls = subset[subset.alpha == 1]
+    zero = subset[subset.zero_activation]
+    if (not controls.clean_matches_mid0_control.all()
+            or not controls.matches_clean_baseline.all()
+            or not zero.matches_clean_baseline.all()
+            or not (controls.delta_fro_applied == 0).all()
+            or not (zero.delta_fro_applied == 0).all()):
+        raise ValueError(f"Control validation failed for feature {feature}")
     records = []
     for (group, seed), rows in subset.groupby(["group", "seed"]):
         panels = {view: [] for view in VIEWS}
@@ -83,7 +100,7 @@ def render(feature, peak):
                                 pre_mean=float(pre.mean()), post_mean=float(post.mean()),
                                 scaled_mean=float(scaled.mean()), applied_l2=row.delta_fro_applied,
                                 pixel_mae=row.pixel_mae_vs_clean, zero_activation=row.zero_activation))
-            if seed != SEED:
+            if seed not in GALLERY_SEEDS:
                 continue
             with Image.open(path) as image:
                 tile = image.convert("RGB").resize((TILE, TILE), Image.Resampling.LANCZOS)
@@ -92,7 +109,7 @@ def render(feature, peak):
             panels["signed_change_heatmaps"].append((label, overlay(tile, scaled, signed=True)))
             panels["post_activation_heatmaps"].append((label, overlay(tile, post)))
             panels["intervention_footprint_heatmaps"].append((label, overlay(tile, applied)))
-        if seed == SEED:
+        if seed in GALLERY_SEEDS:
             for view, edits in panels.items():
                 original = edits[ALPHAS.index(1)][1]
                 make_grid(folder / view / f"{group}_seed{seed}.jpg", [("Original", original), *edits])
@@ -107,15 +124,16 @@ def render(feature, peak):
     plot_curves(folder / "activation_curves.png", summary)
     lines = [f"# up.0.0 feature {feature}", "",
              f"Peak discovery prompt group · {peak.replace('_', ' ')}", "",
-             "[All 660 conditions](metrics.csv) · [Five-seed means and SEM](mean_metrics_by_group_alpha.csv)",
-             "", f"![Signed coefficients for the peak group](signed_change_heatmaps/{peak}_seed{SEED}.jpg)",
+             "[All 1,320 conditions](metrics.csv) · [Ten-seed means and SEM](mean_metrics_by_group_alpha.csv)",
+             "", f"![Signed coefficients for the peak group](signed_change_heatmaps/{peak}_seed{GALLERY_SEEDS[1]}.jpg)",
              "", "![Activation curves](activation_curves.png)", "",
-             "| Prompt group | Plain | Signed coefficients | Post activation | Applied L2 footprint |",
-             "| --- | --- | --- | --- | --- |"]
+             "| Prompt group | Seed | Plain | Signed coefficients | Post activation | Applied L2 footprint |",
+             "| --- | ---: | --- | --- | --- | --- |"]
     for group in sorted(metrics.group.unique()):
-        links = [f"[{label}]({view}/{group}_seed{SEED}.jpg)" for label, view in
-                 zip(("Plain", "Signed", "Post", "Footprint"), VIEWS)]
-        lines.append("| " + " | ".join([group.replace("_", " "), *links]) + " |")
+        for seed in GALLERY_SEEDS:
+            links = [f"[{label}]({view}/{group}_seed{seed}.jpg)" for label, view in
+                     zip(("Plain", "Signed", "Post", "Footprint"), VIEWS)]
+            lines.append("| " + " | ".join([group.replace("_", " "), str(seed), *links]) + " |")
     (folder / "README.md").write_text("\n".join(lines) + "\n")
 
 
@@ -125,22 +143,22 @@ def main():
         render(row.feature, row.peak_group)
     root = ["# up.0.0 attenuation reports", "",
             "All ten independently ranked features use the saved evaluation sweep. Each feature report covers "
-            "12 prompt groups, seeds 30–34, and multipliers −7, −5, −3, −2, −1, 0, +1, +2, +3, +5, and +7. "
-            "The visual grids use seed 30 for every group so the same portraits can be compared across features.", "",
+            "12 prompt groups, seeds 30–39, and multipliers −7, −5, −3, −2, −1, 0, +1, +2, +3, +5, and +7. "
+            "The visual grids use seeds 30 and 35 for every group so the same portraits can be compared across features.", "",
             "The 3 × 4 grid shows the full requested range in ascending order. The first tile shows the clean baseline. "
             "The signed view uses α times the original coefficient, with warm colors for positive values "
             "and cool colors for negative values. At α=0 the signed map is zero and transparent. "
             "The post-activation view shows the feature after re-encoding the edited residual. "
             "The footprint view shows the actual per-cell perturbation L2 after the generation dtype cast. "
             "Each tile is color-scaled independently. Its caption gives the full-tensor L2 for dose comparisons.", "",
-            "The curves show mean intended and re-encoded activation with standard errors across five seeds. "
+            "The curves show mean intended and re-encoded activation with standard errors across ten seeds. "
             "All-zero overlays indicate a zero coefficient or perturbation for that panel.", "",
             "| Rank | Feature report | Peak group | Example signed grid |",
             "| ---: | --- | --- | --- |"]
     for rank, row in enumerate(ranking.itertuples(), 1):
         folder = f"feature_{row.feature}"
         root.append(f"| {rank} | [{row.feature}]({folder}/README.md) | {row.peak_group.replace('_', ' ')} | "
-                    f"[View]({folder}/signed_change_heatmaps/{row.peak_group}_seed{SEED}.jpg) |")
+                    f"[View]({folder}/signed_change_heatmaps/{row.peak_group}_seed{GALLERY_SEEDS[1]}.jpg) |")
     (OUT / "README.md").write_text("\n".join(root) + "\n")
 
 

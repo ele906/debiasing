@@ -13,3 +13,9 @@ See [AUDIT.md](AUDIT.md) for the checkpoint, hook and matched mid.0 design. [job
 ## GitHub contents
 
 The GitHub copy includes the report, experiment scripts, rankings, manifests, training and evaluation summaries, activation overlays, and selected edit galleries. Manifest paths to individual sweep images refer to the cluster workspace. The full image and mask collections, residual caches, and checkpoint weights remain on the cluster. Executing the SLURM scripts requires the existing cluster dependencies and historical mid.0 artifacts described in the audit.
+
+## Ten-seed intervention extension
+
+The focused 11-multiplier report reuses seeds 30–34 from the 29-multiplier sweep and adds seeds 35–39. The extension uses the same SAE, prompts, settings, and multiplicative hook, with a pixel-exact clean control check against the archived mid.0 extra-seed run for each prompt and seed. Run the extension with `sbatch --array=0-9%10 experiments/up000_sae/sweep.sbatch extension`, then build the ten-seed charts with `attenuation_report.sbatch` after the array succeeds. Extension image and activation-map paths in the GitHub manifests refer to the cluster workspace.
+
+The original 29-multiplier sweep and its evaluation retain their five-seed design. The original source manifest records the sweep source as published in commit `0b72e26`. The extension records its own source hash in each shard's provenance.

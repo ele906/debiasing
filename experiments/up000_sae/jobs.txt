@@ -12,3 +12,5 @@ Full evaluation 4272135
 Pilot evaluation hull retry 4272136
 Feature 3742 beard evaluation 4272254
 Spatial activation comparison 4272255
+Ten-seed extension, seeds 35–39 4272478
+Ten-seed attenuation report 4272495

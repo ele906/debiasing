@@ -18,6 +18,7 @@ from SAE import SparseAutoencoder
 from SDLens import HookedStableDiffusionXLPipeline
 
 PILOT = [1, -30, -7, 0, 3, 10, 30]
+ATTENUATION_ALPHAS = (1, -7, -5, -3, -2, -1, 0, 2, 3, 5, 7)
 
 
 def digest(path):
@@ -33,16 +34,22 @@ def write_json(path, data):
 @torch.inference_mode()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["pilot", "full"])
+    parser.add_argument("mode", choices=["pilot", "full", "extension"])
     parser.add_argument("index", type=int)
     args = parser.parse_args()
     features = json.loads((RUN / "discovery/top10.json").read_text())["features"]
     historical = json.loads((ROOT / "layers/mid0_stability/top10_submission.json").read_text())
-    if args.mode == "full":
+    seeds = list(range(30, 35))
+    if args.mode == "extension":
+        seeds = list(range(35, 40))
+        historical = json.loads((ROOT / "layers/mid0_stability/extra15_experiment.json").read_text())
+    if args.mode != "pilot":
         gate = json.loads((RUN / "pilot/validation.json").read_text())
         if not gate["passed"] or gate["checkpoint_sha256"] != digest(RUN / "training/sae/state_dict.pth"):
             raise RuntimeError("Pilot validation required for this checkpoint")
-        alphas = [1] + [a for a in historical["alphas"] if a != 1]
+        alphas = list(ATTENUATION_ALPHAS) if args.mode == "extension" else [
+            1, *[a for a in historical["alphas"] if a != 1]
+        ]
     else:
         features = features[:3]
         alphas = PILOT
@@ -54,7 +61,7 @@ def main():
     manifest = ROOT / "backprop/manifest.csv"
     settings_path = ROOT / "backprop/generation_settings.json"
     settings = json.loads(settings_path.read_text())
-    config = dict(feature=feature, block=BLOCK, alphas=alphas, seeds=list(range(30, 35)),
+    config = dict(feature=feature, block=BLOCK, alphas=alphas, seeds=seeds,
                   checkpoint_sha256=digest(checkpoint / "state_dict.pth"),
                   checkpoint_files={p.name: digest(p) for p in checkpoint.iterdir() if p.is_file()},
                   manifest_sha256=digest(manifest), generation_settings_sha256=digest(settings_path),
@@ -88,7 +95,7 @@ def main():
         temp.replace(destination)
         return True
     with manifest.open(newline="") as stream:
-        rows = [row for row in csv.DictReader(stream) if 30 <= int(row["seed"]) <= 34]
+        rows = [row for row in csv.DictReader(stream) if int(row["seed"]) in seeds]
     if len({(group(row), int(row["seed"])) for row in rows}) != 60 or len(rows) != 60:
         raise ValueError("Expected 60 matched prompt and seed pairs")
 
@@ -136,6 +143,8 @@ def main():
         mid_control = mid_run / f"feature_{mid_feature}/images/{label}/seed{seed:03d}_alpha_p1.png"
         with Image.open(mid_control) as reference:
             matched_mid0 = bool(np.array_equal(baseline, np.asarray(reference.convert("RGB"))))
+        if args.mode == "extension" and not matched_mid0:
+            raise ValueError(f"Archived mid.0 control mismatch for {label}, seed {seed}")
         for alpha in alphas:
             image_path = sample / f"alpha_{alpha}.png"
             metrics_path = image_path.with_suffix(".json")
