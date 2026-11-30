@@ -15,3 +15,5 @@ These are exploratory parser measurements and visual examples. The sheets suppor
 [Paired results](paired.csv) · [Group summaries](summary.csv)
 
 [Peak-group galleries for all ten features](peak_categories/README.md)
+
+[All 12 prompt categories for seeds 30, 35, and 39](category_galleries/README.md)
