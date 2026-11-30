@@ -17,3 +17,5 @@ These are exploratory parser measurements and visual examples. The sheets suppor
 [Peak-group galleries for all ten features](peak_categories/README.md)
 
 [All 12 prompt categories for seeds 30, 35, and 39](category_galleries/README.md)
+
+[Region area dose responses and applied-L2 scatterplots](dose_response/README.md)
