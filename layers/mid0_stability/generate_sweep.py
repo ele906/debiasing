@@ -81,7 +81,7 @@ def main():
                         help="output directory, relative to the project root unless absolute")
     parser.add_argument("--reuse-images-from", nargs="*", type=Path, default=[], help="Prior run roots with matching reuse_provenance.json")
     args = parser.parse_args()
-    supported = {DEFAULT_BLOCK, "unet.down_blocks.2.attentions.1"}
+    supported = {DEFAULT_BLOCK, "unet.down_blocks.2.attentions.1", "unet.up_blocks.0.attentions.0"}
     if args.block not in supported:
         parser.error(f"Unsupported SAE block: {args.block}")
     if args.block != DEFAULT_BLOCK and not args.checkpoint:
