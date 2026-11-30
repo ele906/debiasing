@@ -1,5 +1,7 @@
 # mid.0 feature area dose responses
 
+[Browse α / overlay galleries alongside the plots](GALLERIES.md)
+
 Each region has the four views from the [feature 4228 reference](https://github.com/ele906/debiasing/tree/mid0-additive-smoke-20261114/reports/mid0_additive_smoke_20261114/beard_dose_response_4228): all paired seeds, baseline region present, additive offsets, and applied L2 scatterplots.
 
 - [Feature 509 · hair](feature_509_hair/README.md)

@@ -1,5 +1,9 @@
 # Feature 1650 · facewear
 
+**α / overlay galleries** · [Seed 30](../../category_galleries/seed_30/feature_1650.jpg) · [Seed 35](../../category_galleries/seed_35/feature_1650.jpg) · [Seed 39](../../category_galleries/seed_39/feature_1650.jpg) · [Peak group · all three seeds](../../peak_categories/feature_1650.jpg)
+
+The sheets alternate raw images and feature-specific overlays at α = −7, 0, +1, and +7.
+
 | View | Men’s prompt groups | Women’s prompt groups |
 | --- | --- | --- |
 | Multiplicative · all seeds | [Plot](all_man.png) | [Plot](all_woman.png) |

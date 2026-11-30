@@ -1,0 +1,15 @@
+# Intervention images and overlays
+
+Each seed sheet has all 12 prompt groups across the columns. Rows alternate raw image and feature-specific overlay for α = −7, 0, +1, and +7. The peak-group sheet shows the same four multipliers across all three seeds.
+
+| Feature | Dose-response plots | Seed 30 | Seed 35 | Seed 39 | Peak group |
+| ---: | --- | --- | --- | --- | --- |
+| 509 | [hair](feature_509_hair/README.md) | [Gallery](../category_galleries/seed_30/feature_509.jpg) | [Gallery](../category_galleries/seed_35/feature_509.jpg) | [Gallery](../category_galleries/seed_39/feature_509.jpg) | [Gallery](../peak_categories/feature_509.jpg) |
+| 1074 | [hair](feature_1074_hair/README.md) | [Gallery](../category_galleries/seed_30/feature_1074.jpg) | [Gallery](../category_galleries/seed_35/feature_1074.jpg) | [Gallery](../category_galleries/seed_39/feature_1074.jpg) | [Gallery](../peak_categories/feature_1074.jpg) |
+| 1650 | [facewear](feature_1650_facewear/README.md) · [hair](feature_1650_hair/README.md) | [Gallery](../category_galleries/seed_30/feature_1650.jpg) | [Gallery](../category_galleries/seed_35/feature_1650.jpg) | [Gallery](../category_galleries/seed_39/feature_1650.jpg) | [Gallery](../peak_categories/feature_1650.jpg) |
+| 2023 | [forehead](feature_2023_forehead/README.md) · [headwear](feature_2023_headwear/README.md) | [Gallery](../category_galleries/seed_30/feature_2023.jpg) | [Gallery](../category_galleries/seed_35/feature_2023.jpg) | [Gallery](../category_galleries/seed_39/feature_2023.jpg) | [Gallery](../peak_categories/feature_2023.jpg) |
+| 2361 | [face](feature_2361_face/README.md) | [Gallery](../category_galleries/seed_30/feature_2361.jpg) | [Gallery](../category_galleries/seed_35/feature_2361.jpg) | [Gallery](../category_galleries/seed_39/feature_2361.jpg) | [Gallery](../peak_categories/feature_2361.jpg) |
+| 4228 | [beard](feature_4228_beard/README.md) | [Gallery](../category_galleries/seed_30/feature_4228.jpg) | [Gallery](../category_galleries/seed_35/feature_4228.jpg) | [Gallery](../category_galleries/seed_39/feature_4228.jpg) | [Gallery](../peak_categories/feature_4228.jpg) |
+| 4338 | [forehead](feature_4338_forehead/README.md) · [headwear](feature_4338_headwear/README.md) | [Gallery](../category_galleries/seed_30/feature_4338.jpg) | [Gallery](../category_galleries/seed_35/feature_4338.jpg) | [Gallery](../category_galleries/seed_39/feature_4338.jpg) | [Gallery](../peak_categories/feature_4338.jpg) |
+| 4586 | [hair](feature_4586_hair/README.md) | [Gallery](../category_galleries/seed_30/feature_4586.jpg) | [Gallery](../category_galleries/seed_35/feature_4586.jpg) | [Gallery](../category_galleries/seed_39/feature_4586.jpg) | [Gallery](../peak_categories/feature_4586.jpg) |
+| 5094 | [forehead](feature_5094_forehead/README.md) | [Gallery](../category_galleries/seed_30/feature_5094.jpg) | [Gallery](../category_galleries/seed_35/feature_5094.jpg) | [Gallery](../category_galleries/seed_39/feature_5094.jpg) | [Gallery](../peak_categories/feature_5094.jpg) |
