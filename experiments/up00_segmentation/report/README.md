@@ -1,5 +1,7 @@
 # up.0.0 fine-tuned SAE segmentation pilot
 
+[Dose-response curves and galleries](dose_response/README.md) · [Fine-tuned SAE activation overlays](sae_overlays/README.md)
+
 The sweeps used the epoch-20 face-fine-tuned SAE at `unet.up_blocks.0.attentions.0` and the exact DINOv3 ViT-B/16 and FaceParsing decoder used for mid.0. The same 12 prompts were replayed with seeds 30, 35, and 39 at α = −7, 0, +1, and +7. All +1 controls were checked against the archived mid.0 controls. Five features reuse the saved up.0.0 sweeps. Feature 3743 was newly replayed with the same fine-tuned SAE.
 
 | Feature | Hypothesis | Seed 30 | Seed 35 | Seed 39 | Applied L2 plots |

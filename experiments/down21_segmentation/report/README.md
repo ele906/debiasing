@@ -1,5 +1,7 @@
 # down.2.1 fine-tuned SAE segmentation pilot
 
+[Dose-response curves and galleries](dose_response/README.md)
+
 The sweeps used the epoch-20 face-fine-tuned SAE at `unet.down_blocks.2.attentions.1` and the exact DINOv3 ViT-B/16 and FaceParsing decoder used for mid.0. The same 12 prompts were replayed with seeds 30, 35, and 39 at α = −7, 0, +1, and +7. All +1 controls were checked against the archived mid.0 controls.
 
 | Feature | Hypothesis | Seed 30 | Seed 35 | Seed 39 | Applied L2 plots |
