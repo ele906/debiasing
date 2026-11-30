@@ -13,3 +13,5 @@ The gallery shows seeds 30, 35, and 39. Blue marks predicted hair and orange mar
 These are exploratory parser measurements and visual examples. The sheets support review of coverage and shape changes.
 
 [Paired results](paired.csv) · [Group summaries](summary.csv)
+
+[Peak-group galleries for all ten features](peak_categories/README.md)
