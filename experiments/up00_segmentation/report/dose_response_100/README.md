@@ -26,8 +26,8 @@ Curves use paired changes from each seed’s α = +1 control. The baseline-prese
 | ---: | --- | --- | --- |
 | 1088 | beard | Pending | Pending |
 | 1088 | chin | Pending | Pending |
-| 2261 | headwear | Pending | Pending |
-| 3743 | beard | Pending | Pending |
+| 2261 | headwear | [Curve](region_area/feature_2261_headwear_all.png) | [Curve](region_area/feature_2261_headwear_baseline.png) |
+| 3743 | beard | [Curve](region_area/feature_3743_beard_all.png) | [Curve](region_area/feature_3743_beard_baseline.png) |
 | 4063 | hair | Pending | Pending |
 | 4099 | forehead | Pending | Pending |
 | 4099 | headwear | Pending | Pending |
