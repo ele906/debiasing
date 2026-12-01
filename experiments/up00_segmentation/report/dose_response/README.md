@@ -1,5 +1,7 @@
 # up.0.0 region-area dose response
 
+[100-seed dose-response report](../dose_response_100/README.md)
+
 These curves use paired parser scores at α = −7, 0, +1, and +7 for seeds 30, 35, and 39. Thin lines show individual seeds. Dark lines show the mean with seed SEM where estimable. The baseline-present subset requires ≥512 baseline pixels of the plotted region. Beard curves use percentage points of parsed face area, as in the mid.0 reference. Other curves and the existing applied-L2 scatterplots use percentage points of full-image area. These pilots contain multiplicative interventions.
 
 | Feature | Region | All seeds | Baseline present | Applied L2 | α / overlay sheets |
