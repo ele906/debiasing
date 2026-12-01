@@ -6,17 +6,17 @@ The fine-tuned SAE supplies the original activation at α = +1 and re-encoded ac
 
 | Discovery rank | Feature | α = −7 | α = 0 | α = +1 | α = +7 |
 | ---: | ---: | --- | --- | --- | --- |
-| 1 | 1088 | Pending | Pending | Pending | Pending |
-| 2 | 4099 | Pending | Pending | Pending | Pending |
-| 3 | 55 | Pending | Pending | Pending | Pending |
-| 4 | 2261 | Pending | Pending | Pending | Pending |
-| 5 | 4303 | Pending | Pending | Pending | Pending |
-| 6 | 4063 | Pending | Pending | Pending | Pending |
-| 7 | 3742 | Pending | Pending | Pending | Pending |
-| 8 | 3103 | Pending | Pending | Pending | Pending |
+| 1 | 1088 | [Overlay](average_pixel_overlays/feature_1088_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_1088_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_1088_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_1088_alpha_p7_all_categories.png) |
+| 2 | 4099 | [Overlay](average_pixel_overlays/feature_4099_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_4099_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_4099_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_4099_alpha_p7_all_categories.png) |
+| 3 | 55 | [Overlay](average_pixel_overlays/feature_55_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_55_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_55_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_55_alpha_p7_all_categories.png) |
+| 4 | 2261 | [Overlay](average_pixel_overlays/feature_2261_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_2261_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_2261_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_2261_alpha_p7_all_categories.png) |
+| 5 | 4303 | [Overlay](average_pixel_overlays/feature_4303_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_4303_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_4303_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_4303_alpha_p7_all_categories.png) |
+| 6 | 4063 | [Overlay](average_pixel_overlays/feature_4063_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_4063_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_4063_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_4063_alpha_p7_all_categories.png) |
+| 7 | 3742 | [Overlay](average_pixel_overlays/feature_3742_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_3742_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_3742_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_3742_alpha_p7_all_categories.png) |
+| 8 | 3103 | [Overlay](average_pixel_overlays/feature_3103_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_3103_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_3103_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_3103_alpha_p7_all_categories.png) |
 | 9 | 93 | Pending | Pending | Pending | Pending |
 | 10 | 2655 | Pending | Pending | Pending | Pending |
-| Segmentation pilot | 3743 | Pending | Pending | Pending | Pending |
+| Segmentation pilot | 3743 | [Overlay](average_pixel_overlays/feature_3743_alpha_m7_all_categories.png) | [Overlay](average_pixel_overlays/feature_3743_alpha_p0_all_categories.png) | [Overlay](average_pixel_overlays/feature_3743_alpha_p1_all_categories.png) | [Overlay](average_pixel_overlays/feature_3743_alpha_p7_all_categories.png) |
 
 ## Parser-measured region area
 
